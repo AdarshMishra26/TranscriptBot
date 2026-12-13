@@ -1,0 +1,7 @@
+# secrets / local config
+config.json
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc

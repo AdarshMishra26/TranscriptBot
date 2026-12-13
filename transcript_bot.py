@@ -17,8 +17,15 @@ import google.generativeai as genai
 # nltk.download('punkt')
 # nltk.download('stopwords')
 
-with open('config.json') as f:
-    params = json.load(f)['param']
+# Secrets are read from environment variables (or a local, git-ignored config.json).
+params = {}
+if os.path.exists('config.json'):
+    with open('config.json') as f:
+        params = json.load(f)['param']
+for _k in ['API_Key']:
+    _env = _k.upper().replace('-', '_')
+    if os.environ.get(_env):
+        params[_k] = os.environ[_env]
 
 class TranscriptBot:
     def __init__(self):
